@@ -1,0 +1,5 @@
+name,description,implementation,use_cases,do_examples,dont_examples
+Glassmorphism,Blurred glass UI,backdrop-filter blur + transparency,SaaS dashboards,Soft shadows + blur,Overuse blur everywhere
+Minimal Clean,Whitespace focused design,Large spacing + simple layout,SaaS landing,Clear hierarchy,Too empty layout
+Dark Modern,Dark UI with glow,Dark bg + neon accents,Fintech crypto,High contrast text,Low contrast readability
+Editorial Luxury,Typography heavy design,Serif headings + spacing,Fashion brands,Big headings,Too many fonts

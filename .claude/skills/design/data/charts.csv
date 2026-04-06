@@ -1,0 +1,5 @@
+data_type,best_chart,colors,accessibility,library
+Time series,Line chart,Blue shades,High contrast,Chart.js
+Comparison,Bar chart,Primary + secondary,Clear labels,Recharts
+Distribution,Histogram,Neutral tones,Readable bins,D3.js
+Proportion,Pie chart,Distinct colors,Colorblind safe,Chart.js

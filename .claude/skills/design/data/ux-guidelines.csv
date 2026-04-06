@@ -1,0 +1,6 @@
+category,rule,do_pattern,do_code,dont_pattern,dont_code,severity
+Navigation,Use sticky navbar,Sticky top nav,position:sticky;top:0;,No navigation,none,HIGH
+Forms,Label inputs clearly,Top labels,<label>Name</label>,Placeholder only,<input placeholder="Name">,HIGH
+Accessibility,Maintain contrast,Dark text on light,#000 on #fff,Low contrast,#aaa on #fff,HIGH
+Performance,Lazy load images,Use lazy loading,<img loading="lazy">,Load all images,normal img,MEDIUM
+Animation,Keep smooth motion,Fade 300ms,transition:0.3s,Fast jittery motion,transition:0.05s,LOW

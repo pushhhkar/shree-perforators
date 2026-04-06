@@ -1,0 +1,6 @@
+product_type,recommended_style,color_mood,typography_mood,key_effects,anti_patterns,severity
+SaaS (General),Hero + Features + CTA,Trust blue + orange CTA,Clean geometric,Glassmorphism cards hover lift,Too many CTAs,HIGH
+Fintech/Crypto,Conversion-focused,Dark purple + amber,Modern sans,Dark mode glassmorphism,Light background reduces trust,HIGH
+Restaurant/Food,Menu-first visual,Warm red + gold,Friendly rounded,Parallax food images,Stock food images,HIGH
+Healthcare App,Calm informative,Teal + green,Readable clean,Soft animations,Red dominant colors,HIGH
+E-commerce (Fashion),Visual storytelling,Green + accent CTA,Elegant modern,Hover zoom effects,Cluttered UI,MEDIUM

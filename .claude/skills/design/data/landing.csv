@@ -1,0 +1,5 @@
+pattern_name,section_order,cta_placement,color_strategy,effects,conversion_tips
+SaaS Standard,Hero > Features > Testimonials > Pricing > CTA,Hero + Pricing + End,Light bg + blue primary,Fade animations,Keep CTA visible
+Product Showcase,Hero > Demo > Features > CTA,Hero + after demo,Neutral + highlight product,Scroll animations,Show product early
+Conversion Focused,Hero > Proof > CTA > Features > Pricing,Above fold + repeated,High contrast CTA,Minimal motion,Reduce friction
+Storytelling,Hero > Story > Features > CTA > Testimonials,End + mid story,Soft palette,Parallax,Build emotional connect
