@@ -4,7 +4,7 @@ import ProductGrid from "@/components/sections/ProductGrid";
 export const metadata = {
   title: "Our Products | Kissan Perforators",
   description:
-    "Explore our full range — perforated metal sheets, laser cutting, wire mesh, expanded metal, cable trays, and demister pads.",
+    "Explore our full range — perforated metal sheets, wire mesh, expanded metal, cable trays, and demister pads.",
 };
 
 export default function ProductsPage() {

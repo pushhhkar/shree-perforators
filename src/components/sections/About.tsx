@@ -7,7 +7,7 @@ import { companyInfo } from "@/data/siteData";
 import Button from "@/components/ui/Button";
 
 const highlights = [
-  "State-of-the-art CNC punching and laser cutting machinery",
+  "State-of-the-art punching and perforation machinery",
   "In-house quality control with dimensional accuracy checks",
   "Custom perforation patterns, gauges, and materials",
   "Timely delivery with reliable pan-India logistics",

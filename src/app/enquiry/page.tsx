@@ -4,7 +4,7 @@ import QuoteForm from "@/components/sections/QuoteForm";
 export const metadata = {
   title: "Enquiry | Kissan Perforators",
   description:
-    "Submit an enquiry for perforated metal sheets, laser cutting, wire mesh, expanded metal, cable trays, and demister pads. Our team responds within 24 hours.",
+    "Submit an enquiry for perforated metal sheets, wire mesh, expanded metal, cable trays, and demister pads. Our team responds within 24 hours.",
 };
 
 export default function EnquiryPage() {

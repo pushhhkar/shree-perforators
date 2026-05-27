@@ -181,34 +181,40 @@ export default function QuoteForm() {
   );
 
   const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
+    async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
+      
+      // Capture the form element immediately
+      const formElement = e.currentTarget;
+      
       setStatus("submitting");
 
       try {
-        const response = await fetch("/api/enquiry", {
+        const submitData = new FormData(formElement);
+
+        const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
+          body: submitData,
         });
 
         const data = await response.json();
 
-        if (!response.ok) {
-          throw new Error(data.error || "Failed to send the inquiry.");
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Failed to send the inquiry.");
         }
 
         setStatus("success");
         setFormData(initialFormData);
         setFileName("");
+        
+        // Use the captured variable to reset the form
+        formElement.reset(); 
       } catch (err) {
         console.error("Form submission error:", err);
         setStatus("error");
       }
     },
-    [formData]
+    []
   );
 
   return (
@@ -268,6 +274,7 @@ export default function QuoteForm() {
           />
 
           <form onSubmit={handleSubmit} className="relative z-10 p-6 sm:p-10">
+            <input type="hidden" name="access_key" value="ec3d7147-5a60-48a8-bb83-61afdbb78b90" />
             {/* ── Section 1: Company Info ── */}
             <SectionDivider
               step={1}
@@ -365,11 +372,11 @@ export default function QuoteForm() {
                     className={`${selectBase} ${formData.productCategory ? "text-white" : "text-gray-500"}`}
                     required
                   >
-                    <option value="" disabled>
+                    <option value="" disabled className="text-white">
                       Select product
                     </option>
                     {products.map((p) => (
-                      <option key={p.id} value={p.name}>
+                      <option key={p.id} value={p.name} className="text-white">
                         {p.name}
                       </option>
                     ))}
@@ -387,11 +394,11 @@ export default function QuoteForm() {
                     className={`${selectBase} ${formData.material ? "text-white" : "text-gray-500"}`}
                     required
                   >
-                    <option value="" disabled>
+                    <option value="" disabled className="text-white">
                       Select material
                     </option>
                     {materials.map((m) => (
-                      <option key={m} value={m}>
+                      <option key={m} value={m} className="text-white">
                         {m}
                       </option>
                     ))}
@@ -430,11 +437,11 @@ export default function QuoteForm() {
                     onChange={handleChange}
                     className={`${selectBase} ${formData.holePattern ? "text-white" : "text-gray-500"}`}
                   >
-                    <option value="" disabled>
+                    <option value="" disabled className="text-white">
                       Select pattern
                     </option>
                     {holePatterns.map((p) => (
-                      <option key={p} value={p}>
+                      <option key={p} value={p} className="text-white">
                         {p}
                       </option>
                     ))}
@@ -467,7 +474,7 @@ export default function QuoteForm() {
                         className={`${selectBase} text-white`}
                       >
                         {units.map((u) => (
-                          <option key={u} value={u}>
+                          <option key={u} value={u} className="text-white">
                             {u}
                           </option>
                         ))}
@@ -495,11 +502,11 @@ export default function QuoteForm() {
                     onChange={handleChange}
                     className={`${selectBase} ${formData.applicationIndustry ? "text-white" : "text-gray-500"}`}
                   >
-                    <option value="" disabled>
+                    <option value="" disabled className="text-white">
                       Select industry
                     </option>
                     {industries.map((ind) => (
-                      <option key={ind} value={ind}>
+                      <option key={ind} value={ind} className="text-white">
                         {ind}
                       </option>
                     ))}
@@ -533,6 +540,7 @@ export default function QuoteForm() {
                   </span>
                   <input
                     type="file"
+                    name="drawingFile"
                     accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg"
                     onChange={handleFileChange}
                     className="sr-only"

@@ -13,9 +13,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Kissan Perforators | Precision Perforated Metal Solutions",
   description:
-    "India's trusted manufacturer of perforated metal sheets, laser cutting services, wire mesh, expanded metal, cable trays, and demister pads since 1970. Plant in Rewari, Haryana.",
+    "India's trusted manufacturer of perforated metal sheets, wire mesh, expanded metal, cable trays, and demister pads since 1970. Plant in Rewari, Haryana.",
   keywords:
-    "perforated metal sheets, laser cutting, wire mesh, expanded metal, cable trays, demister pads, Rewari, Haryana",
+    "perforated metal sheets, wire mesh, expanded metal, cable trays, demister pads, Rewari, Haryana",
 };
 
 export default function RootLayout({

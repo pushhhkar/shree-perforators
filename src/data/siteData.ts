@@ -3,13 +3,13 @@ export const companyInfo = {
   shortName: "Kissan Perforators",
   tagline: "Precision Engineered. Built to Last.",
   heroSubtitle:
-    "50+ years of manufacturing excellence in perforated metals, wire mesh, and laser cutting solutions for India's most demanding industries.",
+    "50+ years of manufacturing excellence in perforated metals, wire mesh, and expanded metal solutions for India's most demanding industries.",
   established: 1970,
   yearsInBusiness: new Date().getFullYear() - 1970,
   plants: ["Rewari, Haryana"],
   leadership: [
-    { name: "Mr. Inder Jangid", role: "Director" },
-    { name: "Mr. Sham Jangid", role: "Director" },
+    { name: "Shri Suraj Bhan Saini", role: "Director" },
+    { name: "Amit Saini", role: "Director" },
   ],
   contact: {
     address: "Kissan Vatika, Konsiwas Road, Rewari 123401 Haryana",
@@ -75,12 +75,9 @@ export const products: Product[] = [
         "PP Sheet",
       ],
       categories: [
-        "CNC Perforating",
-        "CNC Turret Perforating",
         "Multi Perforation",
         "Coil to Coil Perforating",
         "Coil to Pieces Perforating",
-        "CNC Laser Cutting",
       ],
       characteristics: [
         "Readily formed",

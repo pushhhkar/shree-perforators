@@ -22,7 +22,7 @@ export default function VideoPage() {
       <section className="py-20 bg-[#030712]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-gray-400 text-center mb-14 max-w-xl mx-auto">
-            See our manufacturing excellence in action — from CNC perforation
+            See our manufacturing excellence in action — from precision perforation
             to automated wire mesh production.
           </p>
 
