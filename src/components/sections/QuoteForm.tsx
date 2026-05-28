@@ -2,6 +2,7 @@
 
 import { useRef, useState, useCallback } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import {
   Send,
   Building2,
@@ -20,6 +21,10 @@ import {
 import { products, companyInfo } from "@/data/siteData";
 import Button from "@/components/ui/Button";
 
+const EMAILJS_SERVICE_ID  = "service_k8w0vfq";
+const EMAILJS_TEMPLATE_ID = "template_71ysprm";
+const EMAILJS_PUBLIC_KEY  = "ixKNhCM06JvcAQ6GT";
+
 /* ── Types ── */
 interface FormData {
   companyName: string;
@@ -36,7 +41,6 @@ interface FormData {
   unit: string;
   applicationIndustry: string;
   additionalRequirements: string;
-  drawingFile: File | null;
 }
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -56,7 +60,6 @@ const initialFormData: FormData = {
   unit: "sheets",
   applicationIndustry: "",
   additionalRequirements: "",
-  drawingFile: null,
 };
 
 const materials = [
@@ -157,7 +160,6 @@ export default function QuoteForm() {
   const isInView = useInView(ref, { once: true, margin: "-60px" });
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [status, setStatus] = useState<FormStatus>("idle");
-  const [fileName, setFileName] = useState("");
 
   const handleChange = useCallback(
     (
@@ -171,50 +173,41 @@ export default function QuoteForm() {
     []
   );
 
-  const handleFileChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0] || null;
-      setFormData((prev) => ({ ...prev, drawingFile: file }));
-      setFileName(file?.name || "");
-    },
-    []
-  );
-
   const handleSubmit = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
-      
-      // Capture the form element immediately
-      const formElement = e.currentTarget;
-      
       setStatus("submitting");
 
       try {
-        const submitData = new FormData(formElement);
-
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: submitData,
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Failed to send the inquiry.");
-        }
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            company_name:             formData.companyName,
+            contact_person:           formData.contactPerson,
+            email:                    formData.email,
+            phone:                    formData.phone,
+            city:                     formData.city || "—",
+            product_category:         formData.productCategory,
+            material:                 formData.material,
+            thickness:                formData.thickness || "—",
+            sheet_size:               formData.sheetSize || "—",
+            hole_pattern:             formData.holePattern || "—",
+            quantity:                 `${formData.quantity} ${formData.unit}`,
+            application_industry:     formData.applicationIndustry || "—",
+            additional_requirements:  formData.additionalRequirements || "—",
+          },
+          EMAILJS_PUBLIC_KEY
+        );
 
         setStatus("success");
         setFormData(initialFormData);
-        setFileName("");
-        
-        // Use the captured variable to reset the form
-        formElement.reset(); 
       } catch (err) {
-        console.error("Form submission error:", err);
+        console.error("EmailJS error:", err);
         setStatus("error");
       }
     },
-    []
+    [formData]
   );
 
   return (
@@ -274,7 +267,6 @@ export default function QuoteForm() {
           />
 
           <form onSubmit={handleSubmit} className="relative z-10 p-6 sm:p-10">
-            <input type="hidden" name="access_key" value="ec3d7147-5a60-48a8-bb83-61afdbb78b90" />
             {/* ── Section 1: Company Info ── */}
             <SectionDivider
               step={1}
@@ -529,24 +521,6 @@ export default function QuoteForm() {
                 />
               </FieldGroup>
 
-              {/* File upload */}
-              <FieldGroup label="Upload Drawing (optional)" icon={FileText}>
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <div className="px-4 py-2.5 bg-gray-800/80 border border-gray-700/60 rounded-sm text-gray-400 text-sm hover:border-orange-500/40 hover:text-orange-400 transition-colors">
-                    Choose File
-                  </div>
-                  <span className="text-gray-500 text-sm truncate max-w-xs">
-                    {fileName || "PDF, DWG, DXF, or image (max 10 MB)"}
-                  </span>
-                  <input
-                    type="file"
-                    name="drawingFile"
-                    accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg"
-                    onChange={handleFileChange}
-                    className="sr-only"
-                  />
-                </label>
-              </FieldGroup>
             </div>
 
             {/* ── Submit ── */}

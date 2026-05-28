@@ -13,6 +13,7 @@ interface GalleryImage {
 
 /* ── Short display labels for filter tabs ── */
 const categoryLabels: Record<string, string> = {
+  "our-facility": "Our Facility",
   "metal-perforated-sheets": "Metal Perforated",
   "interior-perforated-sheets": "Interior",
   "finished-perforated-sheets": "Finished",
@@ -21,14 +22,22 @@ const categoryLabels: Record<string, string> = {
   "perforated-cable-tray": "Cable Tray",
 };
 
+const facilityImages: GalleryImage[] = [
+  { src: "/kissanperfo1.jpeg", category: "our-facility", alt: "Our Facility" },
+  { src: "/kissanperfo2.jpeg", category: "our-facility", alt: "Our Facility" },
+  { src: "/kissanperfo3.jpeg", category: "our-facility", alt: "Our Facility" },
+  { src: "/kissanperfo4.jpeg", category: "our-facility", alt: "Our Facility" },
+  { src: "/kissanperfo5.jpeg", category: "our-facility", alt: "Our Facility" },
+];
+
 export default function GalleryGrid() {
   const [active, setActive] = useState("all");
   const [lightbox, setLightbox] = useState<number | null>(null);
 
-  /* ── Build flat image list from product data ── */
+  /* ── Build flat image list: facility photos first, then product data ── */
   const allImages = useMemo<GalleryImage[]>(() => {
-    const images: GalleryImage[] = [];
-    const seen = new Set<string>();
+    const images: GalleryImage[] = [...facilityImages];
+    const seen = new Set<string>(facilityImages.map((i) => i.src));
 
     for (const product of products) {
       const cat = product.slug;
